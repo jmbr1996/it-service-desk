@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IT Service Desk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    color:#0f172a;
+}
+
+p{
+    text-align:center;
+    margin-bottom:30px;
+    color:#64748b;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+    color:#1e293b;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    background:#f8fafc;
+    transition:0.3s;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#2563eb;
+    background:#fff;
+    outline:none;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+}
+
+textarea{
+    min-height:120px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.success{
+    margin-top:15px;
+    padding:12px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:10px;
+    text-align:center;
+}
+
+.error{
+    margin-top:15px;
+    padding:12px;
+    background:#fee2e2;
+    color:#991b1b;
+    border-radius:10px;
+    text-align:center;
+}
+
+@media(max-width:768px){
+    .row{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>IT Service Desk</h1>
+<p>Submit your IT ticket below</p>
+
+<form id="ticketForm">
+
+    <div class="row">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input name="email" type="email" required>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="form-group">
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select</option>
+                <option>Dept1</option>
+                <option>Dept2</option>
+                <option>Dept3</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select</option>
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Internet</option>
+                <option>Printer</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="form-group">
+            <label>Priority</label>
+            <select name="priority" required>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select name="status" required>
+                <option>New Ticket</option>
+                <option>Pending</option>
+                <option>Follow-up</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        <label>Subject</label>
+        <input name="subject">
+    </div>
+
+    <div class="form-group">
+        <label>Issue Description</label>
+        <textarea name="issue"></textarea>
+    </div>
+
+    <button type="submit">Submit Ticket</button>
+
+    <div id="message"></div>
+
+</form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("ticketForm");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form));
+
+    try {
+
+        const response = await fetch("https://script.google.com/macros/s/AKfycbz1yGHcEyk0JrNfLKpnDQn6VoKZ6W94mm_-3YOGmnsmnt37r8gihz2hM6TATw7PkD0r/exec", {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+        console.log(result);
+
+        document.getElementById("message").innerHTML =
+            `<div class="success">Ticket submitted successfully!</div>`;
+
+        form.reset();
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("message").innerHTML =
+            `<div class="error">Submission failed. Check console.</div>`;
+    }
+
+});
+</script>
+
+</body>
+</html>
